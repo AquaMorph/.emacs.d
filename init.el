@@ -4,6 +4,10 @@
 (when (version< emacs-version "29.1")
   (error "This configuration requires Emacs 29.1 or newer"))
 
+; Emacs 31 warns about third-party Lisp without a lexical-binding cookie,
+; including system site-start files and packages loaded before init.el.
+(add-to-list 'warning-suppress-log-types '(files missing-lexbind-cookie))
+
 (load (expand-file-name "packages.el" user-emacs-directory))
 
 ; Make Emacs Happy
